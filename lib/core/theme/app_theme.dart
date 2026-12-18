@@ -12,7 +12,7 @@ class AppTheme {
   static ThemeData _build(Brightness brightness, AppPalette palette) {
     final scheme =
         ColorScheme.fromSeed(
-          seedColor: AppColors.teal,
+          seedColor: AppColors.navy,
           brightness: brightness,
         ).copyWith(
           primary: palette.primary,

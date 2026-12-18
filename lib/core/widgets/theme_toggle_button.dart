@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quran_clear/core/const/app_images.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:quran_clear/core/theme/app_palette.dart';
 import 'package:quran_clear/core/theme/theme_cubit.dart';
 import 'package:quran_clear/core/utils/responsive_extension.dart';
@@ -18,16 +18,9 @@ class _ThemeToggleButtonState extends State<ThemeToggleButton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: const Duration(milliseconds: 700),
     value: 1,
   );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    precacheImage(const AssetImage(AppImages.lightMode), context);
-    precacheImage(const AssetImage(AppImages.darkMode), context);
-  }
 
   void _toggle() {
     if (_controller.isAnimating) return;
@@ -46,17 +39,17 @@ class _ThemeToggleButtonState extends State<ThemeToggleButton>
   Widget build(BuildContext context) {
     final palette = context.colors;
     final isDark = context.watch<ThemeCubit>().state == ThemeMode.dark;
-    final size = 48.r;
-    final iconSize = size * 0.82;
-    final orbitRadius = size * 0.26;
-    final incoming = isDark ? AppImages.darkMode : AppImages.lightMode;
-    final outgoing = isDark ? AppImages.lightMode : AppImages.darkMode;
+    final size = 44.r;
+    final iconSize = size * 0.52;
+    final orbitRadius = size * 0.24;
+    final incomingIcon = isDark ? SolarIconsBold.moon : SolarIconsBold.sun;
+    final outgoingIcon = isDark ? SolarIconsBold.sun : SolarIconsBold.moon;
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _toggle,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 600),
+        duration: const Duration(milliseconds: 450),
         width: size,
         height: size,
         decoration: BoxDecoration(
@@ -80,16 +73,18 @@ class _ThemeToggleButtonState extends State<ThemeToggleButton>
                 alignment: Alignment.center,
                 children: [
                   if (t < 1)
-                    _OrbitBody(
-                      asset: outgoing,
+                    _OrbitIcon(
+                      icon: outgoingIcon,
+                      color: palette.accent,
                       size: iconSize,
                       offset: offset,
                       opacity: 1 - t,
                       scale: 1 - 0.4 * t,
                       turn: t * math.pi / 2,
                     ),
-                  _OrbitBody(
-                    asset: incoming,
+                  _OrbitIcon(
+                    icon: incomingIcon,
+                    color: isDark ? palette.accent : palette.primary,
                     size: iconSize,
                     offset: -offset,
                     opacity: t,
@@ -106,22 +101,24 @@ class _ThemeToggleButtonState extends State<ThemeToggleButton>
   }
 }
 
-class _OrbitBody extends StatelessWidget {
-  final String asset;
-  final double size;
-  final Offset offset;
-  final double opacity;
-  final double scale;
-  final double turn;
-
-  const _OrbitBody({
-    required this.asset,
+class _OrbitIcon extends StatelessWidget {
+  const _OrbitIcon({
+    required this.icon,
+    required this.color,
     required this.size,
     required this.offset,
     required this.opacity,
     required this.scale,
     required this.turn,
   });
+
+  final IconData icon;
+  final Color color;
+  final double size;
+  final Offset offset;
+  final double opacity;
+  final double scale;
+  final double turn;
 
   @override
   Widget build(BuildContext context) {
@@ -133,12 +130,7 @@ class _OrbitBody extends StatelessWidget {
           angle: turn,
           child: Transform.scale(
             scale: scale,
-            child: Image.asset(
-              asset,
-              width: size,
-              height: size,
-              fit: BoxFit.contain,
-            ),
+            child: Icon(icon, size: size, color: color),
           ),
         ),
       ),

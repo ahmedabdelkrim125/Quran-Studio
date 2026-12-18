@@ -19,9 +19,42 @@ class AppStrings {
 
   String _t(String ar, String en) => isArabic ? ar : en;
 
-  String get appTitle => _t('عرب اورا', 'Arab Aura');
+  String get appTitle => _t('قرآن ستوديو', 'Quran Studio');
+  String get appNameFirst => _t('قرآن', 'Quran');
+  String get appNameSecond => _t('ستوديو', 'Studio');
+  String get splashTagline =>
+      _t('تسجيل أنقى لتلاوة أوضح', 'Cleaner recordings, clearer recitation');
   String get english => 'English';
   String get arabic => 'العربية';
+
+  // Quran Studio Home
+  String get ramadanBadge => _t('رمضان كريم', 'Ramadan Kareem');
+  String get quranClearSubtitle => _t(
+    'سجل القرآن بوضوح .. وبدون ضوضاء',
+    'Record the Quran clearly .. without noise',
+  );
+  String get startRecording => _t('ابدأ التسجيل', 'Start recording');
+  String get tapToRecord =>
+      _t('اضغط لبدء تسجيل التلاوة', 'Tap to start recording recitation');
+  String get listenToFile => _t('استمع للملف', 'Listen to file');
+  String get listenToRecordings =>
+      _t('استمع إلى التسجيلات', 'Listen to recordings');
+  String get addFileToClean => _t('إضافة ملف للتنقية', 'Add file to clean');
+  String get pickAudioFromDevice =>
+      _t('اختر ملف صوتي من جهازك', 'Choose an audio file from your device');
+  String get bannerTitle => _t('للقرآن صوت أجمل', 'A clearer voice for Quran');
+  String get bannerSubtitle =>
+      _t('مع تقنية التنقية الذكية', 'With smart audio enhancement');
+  String get recordingComingSoon => _t(
+    'شاشة التسجيل وتنقية الصوت قيد الإعداد',
+    'Recording & noise reduction screen coming next',
+  );
+  String get libraryComingSoon =>
+      _t('مكتبة التسجيلات قيد الإعداد', 'Recordings library coming next');
+  String get importComingSoon => _t(
+    'استيراد ملف للتنقية قيد الإعداد',
+    'Audio file import for cleaning coming next',
+  );
 
   String get skip => _t('تخطي', 'Skip');
   String get startNow => _t('ابدأ الآن', 'Get started');

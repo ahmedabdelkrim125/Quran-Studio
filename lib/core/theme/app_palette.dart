@@ -9,6 +9,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.background,
     required this.surface,
     required this.card,
+    required this.bannerSurface,
     required this.fieldFill,
     required this.border,
     required this.primary,
@@ -19,21 +20,18 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.hint,
     required this.link,
     required this.accent,
+    required this.accentSoft,
+    required this.shadow,
     required this.error,
     required this.trackBase,
     required this.trackMarker,
-    required this.collectorBackground,
-    required this.collectorBorder,
-    required this.courierBackground,
-    required this.courierBorder,
-    required this.customerBackground,
-    required this.customerBorder,
   });
 
   final bool isDark;
   final Color background;
   final Color surface;
   final Color card;
+  final Color bannerSurface;
   final Color fieldFill;
   final Color border;
   final Color primary;
@@ -44,21 +42,18 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color hint;
   final Color link;
   final Color accent;
+  final Color accentSoft;
+  final Color shadow;
   final Color error;
   final Color trackBase;
   final Color trackMarker;
-  final Color collectorBackground;
-  final Color collectorBorder;
-  final Color courierBackground;
-  final Color courierBorder;
-  final Color customerBackground;
-  final Color customerBorder;
 
   static const AppPalette light = AppPalette(
     isDark: false,
     background: AppColors.background,
     surface: AppColors.surface,
     card: Colors.white,
+    bannerSurface: AppColors.goldSurface,
     fieldFill: AppColors.fieldFill,
     border: AppColors.border,
     primary: AppColors.navy,
@@ -67,17 +62,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     text: AppColors.navy,
     textSecondary: AppColors.grey,
     hint: AppColors.hint,
-    link: AppColors.tealLight,
-    accent: AppColors.tealLight,
+    link: AppColors.gold,
+    accent: AppColors.gold,
+    accentSoft: AppColors.goldLight,
+    shadow: Color(0x14152953),
     error: AppColors.error,
     trackBase: AppColors.greyLight,
     trackMarker: Color(0xFFCBD3DB),
-    collectorBackground: AppColors.collectorBackground,
-    collectorBorder: AppColors.collectorBorder,
-    courierBackground: AppColors.courierBackground,
-    courierBorder: AppColors.courierBorder,
-    customerBackground: AppColors.customerBackground,
-    customerBorder: AppColors.customerBorder,
   );
 
   static const AppPalette dark = AppPalette(
@@ -85,6 +76,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     background: AppColors.darkBackground,
     surface: AppColors.darkSurface,
     card: AppColors.darkCard,
+    bannerSurface: AppColors.darkGoldSurface,
     fieldFill: AppColors.darkSurface,
     border: AppColors.darkBorder,
     primary: AppColors.darkPrimary,
@@ -93,17 +85,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     text: AppColors.darkText,
     textSecondary: AppColors.darkSecondary,
     hint: AppColors.darkSecondary,
-    link: AppColors.tealLight,
-    accent: AppColors.tealLight,
+    link: AppColors.gold,
+    accent: AppColors.gold,
+    accentSoft: Color(0x33D9A443),
+    shadow: Color(0x33000000),
     error: AppColors.darkError,
     trackBase: AppColors.darkBorder,
     trackMarker: AppColors.darkTrackMarker,
-    collectorBackground: AppColors.darkCollectorBackground,
-    collectorBorder: AppColors.darkCollectorBorder,
-    courierBackground: AppColors.darkCourierBackground,
-    courierBorder: AppColors.darkCourierBorder,
-    customerBackground: AppColors.darkCustomerBackground,
-    customerBorder: AppColors.darkCustomerBorder,
   );
 
   @override
@@ -112,6 +100,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? background,
     Color? surface,
     Color? card,
+    Color? bannerSurface,
     Color? fieldFill,
     Color? border,
     Color? primary,
@@ -122,21 +111,18 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? hint,
     Color? link,
     Color? accent,
+    Color? accentSoft,
+    Color? shadow,
     Color? error,
     Color? trackBase,
     Color? trackMarker,
-    Color? collectorBackground,
-    Color? collectorBorder,
-    Color? courierBackground,
-    Color? courierBorder,
-    Color? customerBackground,
-    Color? customerBorder,
   }) {
     return AppPalette(
       isDark: isDark ?? this.isDark,
       background: background ?? this.background,
       surface: surface ?? this.surface,
       card: card ?? this.card,
+      bannerSurface: bannerSurface ?? this.bannerSurface,
       fieldFill: fieldFill ?? this.fieldFill,
       border: border ?? this.border,
       primary: primary ?? this.primary,
@@ -147,15 +133,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
       hint: hint ?? this.hint,
       link: link ?? this.link,
       accent: accent ?? this.accent,
+      accentSoft: accentSoft ?? this.accentSoft,
+      shadow: shadow ?? this.shadow,
       error: error ?? this.error,
       trackBase: trackBase ?? this.trackBase,
       trackMarker: trackMarker ?? this.trackMarker,
-      collectorBackground: collectorBackground ?? this.collectorBackground,
-      collectorBorder: collectorBorder ?? this.collectorBorder,
-      courierBackground: courierBackground ?? this.courierBackground,
-      courierBorder: courierBorder ?? this.courierBorder,
-      customerBackground: customerBackground ?? this.customerBackground,
-      customerBorder: customerBorder ?? this.customerBorder,
     );
   }
 
@@ -168,6 +150,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       background: c(background, other.background),
       surface: c(surface, other.surface),
       card: c(card, other.card),
+      bannerSurface: c(bannerSurface, other.bannerSurface),
       fieldFill: c(fieldFill, other.fieldFill),
       border: c(border, other.border),
       primary: c(primary, other.primary),
@@ -182,15 +165,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
       hint: c(hint, other.hint),
       link: c(link, other.link),
       accent: c(accent, other.accent),
+      accentSoft: c(accentSoft, other.accentSoft),
+      shadow: c(shadow, other.shadow),
       error: c(error, other.error),
       trackBase: c(trackBase, other.trackBase),
       trackMarker: c(trackMarker, other.trackMarker),
-      collectorBackground: c(collectorBackground, other.collectorBackground),
-      collectorBorder: c(collectorBorder, other.collectorBorder),
-      courierBackground: c(courierBackground, other.courierBackground),
-      courierBorder: c(courierBorder, other.courierBorder),
-      customerBackground: c(customerBackground, other.customerBackground),
-      customerBorder: c(customerBorder, other.customerBorder),
     );
   }
 }

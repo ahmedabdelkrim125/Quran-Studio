@@ -1,9 +1,14 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:quran_clear/core/di/injection.dart';
 import 'package:quran_clear/core/localization/app_strings.dart';
+import 'package:quran_clear/core/localization/audio_strings.dart';
+import 'package:quran_clear/core/routing/app_routes.dart';
 import 'package:quran_clear/core/theme/app_palette.dart';
 import 'package:quran_clear/core/utils/responsive_extension.dart';
 import 'package:quran_clear/core/widgets/app_snackbar.dart';
 import 'package:quran_clear/core/widgets/fade_slide_in.dart';
+import 'package:quran_clear/feat/library/data/repo/library_repo.dart';
 
 import 'widgets/home_bottom_banner.dart';
 import 'widgets/home_hero_header.dart';
@@ -13,17 +18,61 @@ import 'widgets/home_top_bar.dart';
 import 'widgets/home_watermark_background.dart';
 import 'widgets/record_hero_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  void _showSoon(BuildContext context, String title, String message) {
-    AppSnackBar.info(context, title, message);
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _importing = false;
+
+  Future<void> _pickAndImportAudio() async {
+    if (_importing) return;
+    final strings = AppStrings.of(context);
+    setState(() => _importing = true);
+
+    try {
+      final picked = await FilePicker.pickFiles(type: FileType.audio);
+      if (!mounted || picked.isEmpty) return;
+
+      final file = picked.first;
+      final path = file.path;
+      if (path == null || path.isEmpty) {
+        AppSnackBar.error(
+          context,
+          strings.importAudioFailed,
+          strings.importAudioFailedMessage,
+        );
+        return;
+      }
+
+      final item = await getIt<LibraryRepo>().importAudioFile(
+        sourcePath: path,
+        originalName: file.name,
+      );
+      if (!mounted) return;
+
+      await Navigator.of(
+        context,
+      ).pushNamed(AppRoutes.enhancement, arguments: item);
+    } catch (_) {
+      if (mounted) {
+        AppSnackBar.error(
+          context,
+          strings.importAudioFailed,
+          strings.importAudioFailedMessage,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _importing = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
-    final strings = AppStrings.of(context);
 
     return Scaffold(
       backgroundColor: palette.background,
@@ -53,27 +102,19 @@ class HomeScreen extends StatelessWidget {
                   FadeSlideIn(
                     index: 2,
                     child: RecordHeroCard(
-                      onRecordTap: () => _showSoon(
+                      onRecordTap: () => Navigator.of(
                         context,
-                        strings.startRecording,
-                        strings.recordingComingSoon,
-                      ),
+                      ).pushNamed(AppRoutes.recording),
                     ),
                   ),
                   SizedBox(height: 16.h),
                   FadeSlideIn(
                     index: 3,
                     child: HomeSecondaryActions(
-                      onListenTap: () => _showSoon(
+                      onListenTap: () => Navigator.of(
                         context,
-                        strings.listenToFile,
-                        strings.libraryComingSoon,
-                      ),
-                      onImportTap: () => _showSoon(
-                        context,
-                        strings.addFileToClean,
-                        strings.importComingSoon,
-                      ),
+                      ).pushNamed(AppRoutes.library),
+                      onImportTap: _pickAndImportAudio,
                     ),
                   ),
                   SizedBox(height: 18.h),
